@@ -76,19 +76,25 @@ class SignUpPage extends StatelessWidget {
                 const SizedBox(height: 32),
 
                 // sign up button
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black87,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6),
+                Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 48,
+                        child: ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.black87,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                          ),
+                          child: const Text('Sign Up'),
+                        ),
                       ),
                     ),
-                    child: const Text('Sign Up'),
-                  ),
+                  ],
                 ),
                 const SizedBox(height: 16),
 
@@ -178,19 +184,25 @@ class LoginPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
 
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black87,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6),
+                Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 48,
+                        child: ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.black87,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                          ),
+                          child: const Text('Log In'),
+                        ),
                       ),
                     ),
-                    child: const Text('Log In'),
-                  ),
+                  ],
                 ),
                 const SizedBox(height: 16),
 
@@ -238,6 +250,9 @@ Widget _buildTextField({required String hint, bool isPassword = false}) {
       hintText: hint,
       hintStyle: const TextStyle(color: Colors.black26),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      suffixIcon: isPassword
+          ? const Icon(Icons.lock_outline, size: 20, color: Colors.black54)
+          : null,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
       ),
